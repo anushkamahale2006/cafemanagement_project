@@ -1,0 +1,19 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Cafe manager{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'cafe/style.css' %}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="{% url 'cafe_list' %}">Cafe<span>board</span></a>
+        <a class="button button-light" href="{% url 'cafe_add' %}">＋ Add cafe</a>
+    </header>
+    <main class="page">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

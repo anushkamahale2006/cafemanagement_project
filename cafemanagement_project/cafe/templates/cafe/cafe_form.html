@@ -1,0 +1,27 @@
+{% extends "cafe/base.html" %}
+
+{% block title %}{% if object %}Edit cafe{% else %}Add cafe{% endif %} | Cafeboard{% endblock %}
+
+{% block content %}
+    <section class="form-panel">
+        <a class="back-link" href="{% url 'cafe_list' %}">← Back to cafes</a>
+        <p class="eyebrow">{% if object %}CAFE DETAILS{% else %}NEW CAFE{% endif %}</p>
+        <h1>{% if object %}Update cafe{% else %}Add a cafe{% endif %}</h1>
+        <p class="muted">Add the cafe name, location and opening hours.</p>
+        <form method="post" class="data-form">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+                <div class="form-field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {{ field.errors }}
+                </div>
+            {% endfor %}
+            <div class="form-actions">
+                <a class="button button-muted" href="{% url 'cafe_list' %}">Cancel</a>
+                <button class="button button-primary" type="submit">Save cafe</button>
+            </div>
+        </form>
+    </section>
+{% endblock %}

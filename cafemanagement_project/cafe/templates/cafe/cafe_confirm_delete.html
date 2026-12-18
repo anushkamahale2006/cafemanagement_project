@@ -1,0 +1,16 @@
+{% extends "cafe/base.html" %}
+
+{% block title %}Delete {{ object.name }} | Cafeboard{% endblock %}
+
+{% block content %}
+    <section class="form-panel confirm-panel">
+        <p class="eyebrow">DELETE CAFE</p>
+        <h1>Remove {{ object.name }}?</h1>
+        <p class="muted">This also removes all menu items saved for this cafe.</p>
+        <form method="post" class="form-actions">
+            {% csrf_token %}
+            <a class="button button-muted" href="{% url 'cafe_list' %}">Cancel</a>
+            <button class="button button-danger" type="submit">Delete cafe</button>
+        </form>
+    </section>
+{% endblock %}

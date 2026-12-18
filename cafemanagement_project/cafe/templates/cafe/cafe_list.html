@@ -1,0 +1,60 @@
+{% extends "cafe/base.html" %}
+
+{% block title %}Cafes | Cafeboard{% endblock %}
+
+{% block content %}
+    <section class="intro">
+        <p class="eyebrow">YOUR CAFE DIRECTORY</p>
+        <h1>Good places, <span>well managed.</span></h1>
+        <p class="muted">Keep cafe details, opening hours and menus together.</p>
+    </section>
+
+    {% if cafes %}
+        <section class="cafe-grid" aria-label="Cafe list">
+            {% for cafe in cafes %}
+                <article class="cafe-card">
+                    <div class="card-heading">
+                        <div>
+                            <p class="eyebrow">CAFE</p>
+                            <h2>{{ cafe.name }}</h2>
+                        </div>
+                        <a class="icon-link" href="{% url 'cafe_edit' cafe.pk %}" aria-label="Edit {{ cafe.name }}">Edit</a>
+                    </div>
+                    <p class="location">{{ cafe.location }}</p>
+                    <p class="hours"><span>OPEN</span> {{ cafe.opening_time|time:"g:i A" }} <span class="hours-separator">—</span> {{ cafe.closing_time|time:"g:i A" }}</p>
+
+                    <div class="menu-heading">
+                        <h3>Menu</h3>
+                        <a class="text-link" href="{% url 'menu_add' cafe.pk %}">＋ Add item</a>
+                    </div>
+                    {% if cafe.menu_items.all %}
+                        <ul class="menu-list">
+                            {% for item in cafe.menu_items.all %}
+                                <li>
+                                    <span>{{ item.name }}</span>
+                                    <span class="menu-price">₹{{ item.price|floatformat:2 }}</span>
+                                    <span class="item-actions">
+                                        <a href="{% url 'menu_edit' item.pk %}" aria-label="Edit {{ item.name }}">Edit</a>
+                                        <a href="{% url 'menu_delete' item.pk %}" aria-label="Delete {{ item.name }}">Remove</a>
+                                    </span>
+                                </li>
+                            {% empty %}
+                                <li class="empty-menu">No menu items yet.</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                    <div class="card-footer">
+                        <a class="text-link danger-link" href="{% url 'cafe_delete' cafe.pk %}">Delete cafe</a>
+                    </div>
+                </article>
+            {% endfor %}
+        </section>
+    {% else %}
+        <section class="empty-state">
+            <div class="empty-icon">☕</div>
+            <h2>Your cafe directory is ready</h2>
+            <p>Add your first cafe to start keeping track of its hours and menu.</p>
+            <a class="button button-primary" href="{% url 'cafe_add' %}">Add your first cafe</a>
+        </section>
+    {% endif %}
+{% endblock %}
